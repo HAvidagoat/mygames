@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>My Games</title>
+<meta name="claude:search" content="My Games is a landing page that links to 66 browser games: war and strategy, survival, racing, arcade and obstacle courses, sports, sandbox and city builders, and idle and management games. Search by name, filter by genre, star favorites, and tap a card to play. Also known as a game library or arcade menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #eef1f6; --surface: #ffffff; --text: #14213d; --muted: #55617a; --border: #d5dbe7;
+    --war: #c8372d; --survival: #0e8a86; --racing: #d4650f; --arcade: #7a4dea;
+    --sports: #a87c00; --builders: #1a9a62; --idle: #c93d8f; --fav: #d99a00;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #12182a; --surface: #1b2340; --text: #eef1f8; --muted: #a3aecb; --border: #2d3758;
+      --war: #ef6a5f; --survival: #3fc9c0; --racing: #ff9a4d; --arcade: #a58bff;
+      --sports: #e6c04a; --builders: #4cc994; --idle: #f27ab8; --fav: #ffc83d;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #12182a; --surface: #1b2340; --text: #eef1f8; --muted: #a3aecb; --border: #2d3758;
+    --war: #ef6a5f; --survival: #3fc9c0; --racing: #ff9a4d; --arcade: #a58bff;
+    --sports: #e6c04a; --builders: #4cc994; --idle: #f27ab8; --fav: #ffc83d;
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.4;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 1000px; margin: 0 auto; padding-block: 44px 72px; }
+  h1 { font-size: clamp(2.6rem, 9vw, 5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; margin: 0 0 12px; text-wrap: balance; }
+  .lede { color: var(--muted); font-size: 1.1rem; margin: 0 0 22px; max-width: 46ch; }
+  .search {
+    width: 100%; max-width: 460px; display: block; margin: 0 0 16px;
+    padding: 12px 16px; font: inherit; font-size: 1rem; color: var(--text);
+    background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
+  }
+  .search:focus-visible { outline: 3px solid var(--arcade); outline-offset: 2px; border-color: var(--arcade); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .chip {
+    --accent: var(--muted);
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    padding: 6px 12px; border-radius: 999px; font: inherit; font-weight: 500; font-size: 0.95rem;
+    border: 1px solid var(--border); border-left: 6px solid var(--accent);
+    background: var(--surface); color: var(--text);
+  }
+  .chip b { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); border-left-color: var(--accent); }
+  .chip[aria-pressed="true"] b { color: var(--bg); opacity: .75; }
+  .chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .status { color: var(--muted); font-size: .95rem; margin: 0 0 28px; min-height: 1.4em; }
+  section { margin-bottom: 38px; }
+  h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; font-size: 1.4rem; font-weight: 800; margin: 0 0 14px; }
+  h2 span { color: var(--muted); font-weight: 500; font-size: 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+  .game {
+    position: relative; min-width: 0; padding: 14px 52px 14px 18px;
+    background: var(--surface); border: 1px solid var(--border); border-left: 8px solid var(--accent);
+    border-radius: 10px; transition: transform .12s ease, border-color .12s ease;
+  }
+  .game:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .game a.name { color: inherit; text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  .game a.name::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+  .game a.name:focus-visible { outline: none; }
+  .game:has(a.name:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .game p { margin: 4px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.35; }
+  .badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: .7rem; font-weight: 800; letter-spacing: .04em; vertical-align: 2px; background: var(--accent); color: var(--surface); text-transform: uppercase; }
+  .star {
+    position: absolute; top: 6px; right: 6px; z-index: 2; width: 40px; height: 40px;
+    display: grid; place-items: center; border: 0; background: transparent; cursor: pointer;
+    font-size: 1.35rem; line-height: 1; color: var(--muted); border-radius: 8px;
+  }
+  .star[aria-pressed="true"] { color: var(--fav); }
+  .star:hover { background: var(--bg); }
+  .star:focus-visible { outline: 3px solid var(--fav); outline-offset: 0; }
+  .war { --accent: var(--war); } .survival { --accent: var(--survival); } .racing { --accent: var(--racing); }
+  .arcade { --accent: var(--arcade); } .sports { --accent: var(--sports); } .builders { --accent: var(--builders); } .idle { --accent: var(--idle); }
+  .empty { color: var(--muted); padding: 24px 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>My Games</h1>
+  <p class="lede" id="lede">Every game I’ve built, in one place. Tap a title to play.</p>
+  <input class="search" id="q" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off">
+  <div class="filters" id="filters" role="group" aria-label="Filter by genre"></div>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>No games match. Try another word or clear the filter.</p>
+</main>
+<script>
+(function () {
+  var SECTIONS = [
+    ["war", "War & strategy"], ["survival", "Survival & exploration"], ["racing", "Racing & driving"],
+    ["arcade", "Arcade & obstacle courses"], ["sports", "Sports & board games"],
+    ["builders", "Sandbox, city & life sims"], ["idle", "Idle & management"]
+  ];
+  // [section, id, name, description, isNew]
+  var G = [
+    ["war","PtYTdAjt4x8X2zUiJrNuP2","Iron Front","First-person 3D army combat with classes and battle sizes."],
+    ["war","Ca8ESFbQzX95X7UXRoo7i7","Aldermoor: War of Crowns","Turn-based medieval kingdoms. Raise armies and conquer your rivals."],
+    ["war","VHQPadLriekAhaff63cGAG","Jet Fighters: Modern Skies","Modern jet dogfights, the sequel to Skies of War."],
+    ["war","Uuf7WNDQKE31riMxiBCytR","Skies of War: 1944","WW2 fighter planes: dogfights and bombing raids."],
+    ["war","6N4AijrUNf6QQZ15dXYUBo","Seas of War","Naval combat in 3D, first person."],
+    ["war","WjJA28VED5QDPkyLaNCKLN","The Line Holds: 1863","Civil War combat. Fight for the Union or the Confederacy."],
+    ["war","RZCy8fVBCqvDNuHw1hKkTD","Biplane Aces: Western Front 1916–1918","World War I dogfights over the trenches."],
+    ["war","RXD9RK5mypH64hZevwzJd8","Sniper Ridge","Pick your targets from the ridge."],
+    ["war","P9982mjDaw7JQ9evr6RTnT","Desert Fox","A desert campaign war game."],
+    ["war","MJrvz2G1bUXUxdbCDJuK9o","Era Rush: Lane Battle","Lane battle through the ages."],
+    ["war","2NudbQkpXss2JmbksCLPiC","Towers: a Rosharan war card game","Stormlight card game with a campaign, skirmish and two-player."],
+    ["war","QF8Zn9yBJxQsFQZ5SyYMMV","Mercenary Company","Build and run a company of hired swords."],
+    ["war","9JqiAbSdiUK8P5QoWM2tNP","Node Wars","Real-time node capture against AI rivals."],
+    ["war","9uMezFHhmYMf817hY5AiWx","Castle Archer","Hold the wall as an archer against raider waves."],
+    ["war","4MceP8NKNc5G4r4VfjTqoE","Battle Draw","A battle strategy game."],
+    ["war","Rin7qqeNKVVHYYYoWhikzd","Tavi City Royale","Battle royale on the Tavi City map."],
+    ["war","9vaZvRvJbr7nGZSsoHX3nD","Dynasty Wars","Crusader Kings–style dynasty grand strategy."],
+    ["war","HEQb3jJaiSeUAhhHuNPDqc","Age of Tribes","Age of Empires–style RTS with villagers, ages and AI rivals."],
+
+    ["survival","SqymStnSZnTarZpfCgmAYJ","Wolf Pack","Hunt and survive as part of a wolf pack, first person."],
+    ["survival","PRRgnUUMsrHPTpX2MY7t5t","Castaway: Island Survival","Third-person 3D island survival."],
+    ["survival","H8H9vaY2p1uyxkfNaoa2w6","Drift: A Raft Survival Game","Survive on a raft out on the open water."],
+    ["survival","2sosBoaJibWX8yh9V2xJLg","Castaway Colony","3D island survival and settlement."],
+    ["survival","4rJCMsRknFXTJK9rMJJxsb","Last Raft","Top-down river raft survival across six river sections."],
+    ["survival","2Akz4VQQRReqT5sb6Y3ht3","Tavi City Zombie Outbreak","First-person zombie survival in Tavi City."],
+    ["survival","CP2dFrdDTGzx7MNKXwmrNc","Survivor Lite","Top-down auto-attack survival."],
+    ["survival","WK5SUyLY7DFiDTfUcdmJ4i","Bush Pilot: Alaska","Fly a bush plane through Alaska."],
+    ["survival","9BXcNG6UJao55vX96fmwnG","Still Life","Stealth prop hunt. Hide as a prop or hunt as the seeker.",1],
+    ["survival","F1x2cCRGVT8tzGQCSNMntN","Dragon Rider: Ashfall","Grim dark-fantasy dragon flight and survival in 3D.",1],
+
+    ["racing","D86ShWUViAiesVQRGH374u","Tavi City Racing","Realistic 3D racing on the Tavi City streets."],
+    ["racing","Y5vQ3obLmDaFRaxW4s3N6X","Ridge Runner","Off-road electric trail truck. Eight checkpoints, one battery."],
+    ["racing","22XS8QGrkBkDCmmXrBd2Xs","Light Cycles","Neon Tron-style light-cycle racing, solo or two-player."],
+    ["racing","6MfsMyxJe9wvKipL6LGgup","Dog Sled Race","Lead a husky team across snowy wilderness."],
+    ["racing","EL7BmxZsg35y9WEFnTVqwc","Tavi City Bus Driver","Drive the bus routes of Tavi City."],
+    ["racing","H7FZLxvcfCsmfjoFiYv2tE","Tavi City Delivery","Deliver packages across Tavi City."],
+
+    ["arcade","N1kAsvUA26DN3k8Jc1XwJU","Lava Leap Obby","3D obstacle course with levels, worlds and a level builder."],
+    ["arcade","BQxSkCHRyNQWvVdXosyNKr","Jungle Temple Obby","Obstacle course through a jungle temple."],
+    ["arcade","32R6p9W4MAFuAiygHxeghd","Boot Camp Obby","Obstacle course, boot camp style."],
+    ["arcade","8WgFqTksTT9tUTP6n5ZHDr","Tiny Flap Tower","Flappy-style tower climb."],
+    ["arcade","A8ABUp2jvYJEmAoqxbHeFz","Bullet Dodger","Neon bullet-dodging. Dodge only, no shooting."],
+    ["arcade","DHDezw8uNV4vnXkNQebqGe","Sheep Herder","Herd the flock into the pen. Watch for wolves."],
+    ["arcade","EM6BA71UdaCzSTPG1mwWJ7","Black Hole","Swallow the city and grow, solo or in battle."],
+    ["arcade","1QQndZW1Cgp72PzRaxBzFJ","Whiteout: a snowball fight","A snowball fight."],
+    ["arcade","DS7BbgXSHPmhsBXevDwgVC","Knife Thrower","One-tap knife throwing at a spinning log. Apples, bosses, skins.",1],
+    ["arcade","Ty7P5yyAiVBbYU7ihm627c","Kaiju Stomp","Giant-monster city rampage. Smash buildings, eat tanks.",1],
+    ["arcade","Ne4ZxN4RyGwMN4AXTP5Vww","Mini Arcade","Five tiny games: Color Switch Lite, Orbit Eater, Line Cutter, Whack-a-Mole, Asteroid Dodge.",1],
+
+    ["sports","FAu4U7wJuoW2ANxWeN48zZ","Campus Gridiron","Retro college football."],
+    ["sports","Bwtdxz6HkfuPprkPgV6FhM","Jamopoly","A property board game."],
+    ["sports","7MzkkQYUMbbjXX4o6Tnmxc","Tavi City Property","Buy properties and collect rent on the Tavi City map."],
+    ["sports","RSrBMYT4PAvNigfTYZasgP","Deep Lake Angler","Calm, realistic 3D fishing. Ponds, lakes, tackle shop.",1],
+
+    ["builders","NBF5zFwjvSXzuSfW772jSc","TNT City Sandbox","Blow up a generated voxel city with TNT."],
+    ["builders","MdRBunmxt8nHwV7njqWAqc","Terraform Sandbox","Terraform a bigger world while two armies fight."],
+    ["builders","29Gnqvjmih5zhKyFmvjCgP","Tavi City","3D city life sim, built in phases."],
+    ["builders","EUodeSLYbwzFqSnVC9VWJe","Hearthwick: Medieval Village Builder","Grow a medieval village."],
+    ["builders","3V4ShszKNKaLpCTtuVVaDB","Medieval Life","3D life sim from peasant to lord."],
+    ["builders","EC4epwsfuyr9iYCN55X6ix","Underground City","Build a city under the ground."],
+    ["builders","WHRQmhk9aRRPicH4LwXXHX","Sky Colony","Build a colony in the sky."],
+    ["builders","F47Dw448nTxuJqQR5X7SnU","Block Fortress","Build a fortress out of blocks."],
+    ["builders","13cGmbVp35EWrMAp4pBtgC","Beaver Dam","Build a dam."],
+    ["builders","KTVKCErV53sCWzRGDU6kk4","Carolina 1795","Story game about life and slavery in the 1795 American South."],
+    ["builders","5UsteX5TDCf8ffmaoypNwZ","Treehouse Builder","Cozy treehouse village. Defend it at night from raccoons and storms.",1],
+
+    ["idle","98yNEwTtwZNnSBR8e2xNZo","Restaurant Rush","Run a busy restaurant."],
+    ["idle","Njwwvkd2Y1Pyxo6U2zCvkW","Pizza Panic","Keep up with the pizza orders."],
+    ["idle","PJ9YFmpJfCHiHLo7TgxKXN","Popcorn Clicker","Click your way to a popcorn empire."],
+    ["idle","JWemmUpTNUFqBcoMY6WHZJ","Button Smasher","Smash the button."],
+    ["idle","MVzowHe3qfeSpMXctvHyfx","Dungeon Digger","Idle mining. Dig layers, beat bosses, hire a crew."],
+    ["idle","4g6q8yb9rWjkRLK7hzxknK","Sushi Conveyor","Sushi bar conveyor-belt rhythm and management."]
+  ];
+
+  var KEY = "mygames.favs";
+  var favs = {};
+  try { favs = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { favs = {}; }
+  function saveFavs() { try { localStorage.setItem(KEY, JSON.stringify(favs)); } catch (e) {} }
+
+  var state = { q: "", sec: "all" };
+  var $list = document.getElementById("list"), $filters = document.getElementById("filters"),
+      $status = document.getElementById("status"), $empty = document.getElementById("empty"),
+      $q = document.getElementById("q");
+
+  document.getElementById("lede").textContent =
+    "Every game I’ve built, in one place. " + G.length + " so far. Tap a title to play.";
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function counts() {
+    var c = { all: G.length, fav: 0 };
+    SECTIONS.forEach(function (s) { c[s[0]] = 0; });
+    G.forEach(function (g) { c[g[0]]++; if (favs[g[1]]) c.fav++; });
+    return c;
+  }
+
+  function renderFilters() {
+    var c = counts();
+    $filters.textContent = "";
+    var defs = [["all", "All"]].concat(SECTIONS).concat([["fav", "★ Favorites"]]);
+    defs.forEach(function (d) {
+      var b = el("button", "chip " + (d[0] === "all" || d[0] === "fav" ? "" : d[0]));
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(state.sec === d[0]));
+      b.appendChild(document.createTextNode(d[1] + " "));
+      b.appendChild(el("b", null, String(c[d[0]])));
+      b.addEventListener("click", function () { state.sec = d[0]; render(); });
+      $filters.appendChild(b);
+    });
+  }
+
+  function match(g) {
+    if (state.sec === "fav" && !favs[g[1]]) return false;
+    if (state.sec !== "all" && state.sec !== "fav" && g[0] !== state.sec) return false;
+    if (!state.q) return true;
+    return (g[2] + " " + g[3]).toLowerCase().indexOf(state.q) !== -1;
+  }
+
+  function card(g) {
+    var art = el("article", "game " + g[0]);
+    var a = el("a", "name", g[2]);
+    a.href = "https://claude.ai/artifact/" + g[1];
+    a.target = "_blank"; a.rel = "noopener";
+    var h = el("div");
+    h.appendChild(a);
+    if (g[4]) h.appendChild(el("span", "badge", "New"));
+    art.appendChild(h);
+    art.appendChild(el("p", null, g[3]));
+    var s = el("button", "star", favs[g[1]] ? "★" : "☆");
+    s.type = "button";
+    s.setAttribute("aria-pressed", String(!!favs[g[1]]));
+    s.setAttribute("aria-label", (favs[g[1]] ? "Remove " : "Add ") + g[2] + (favs[g[1]] ? " from favorites" : " to favorites"));
+    s.addEventListener("click", function () {
+      if (favs[g[1]]) delete favs[g[1]]; else favs[g[1]] = 1;
+      saveFavs(); render();
+    });
+    art.appendChild(s);
+    return art;
+  }
+
+  function render() {
+    renderFilters();
+    $list.textContent = "";
+    var shown = 0;
+    SECTIONS.forEach(function (s) {
+      var items = G.filter(function (g) { return g[0] === s[0] && match(g); });
+      if (!items.length) return;
+      shown += items.length;
+      var sec = el("section", s[0]); sec.id = s[0];
+      var h2 = el("h2", null, s[1] + " ");
+      h2.appendChild(el("span", null, items.length + (items.length === 1 ? " game" : " games")));
+      sec.appendChild(h2);
+      var grid = el("div", "grid");
+      items.forEach(function (g) { grid.appendChild(card(g)); });
+      sec.appendChild(grid);
+      $list.appendChild(sec);
+    });
+    $empty.hidden = shown !== 0;
+    $status.textContent = (state.q || state.sec !== "all")
+      ? "Showing " + shown + " of " + G.length + " games." : "";
+  }
+
+  $q.addEventListener("input", function () { state.q = $q.value.trim().toLowerCase(); render(); });
+  render();
+})();
+</script>
+</body>
+</html>
